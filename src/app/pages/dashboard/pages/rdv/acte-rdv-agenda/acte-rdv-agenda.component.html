@@ -1,0 +1,35 @@
+<!-- calendar -->
+<div class="row p-2 pl-3 pr-3">
+  <div class="col-4">
+        <h3>
+            <!-- selected day,week,month (agenda title) -->
+            <span *ngIf="calendarApi && calendarApi?.view?.title" class="calendar_current_date">
+                {{ calendarApi?.view?.title }}
+            </span>
+            <!-- next, prev buttons (day, week, month) -->
+            <i (click)="this.calendarApi.prev()" nz-icon nzType="left"></i>
+            <i (click)="this.calendarApi.next()" nz-icon nzType="right"></i>
+
+        </h3>
+    </div>
+    <div class="col-4 text-center">
+      <nz-radio-group [(ngModel)]="selectedViewModel" (ngModelChange)="onCalendarViewChange($event)" class="clendar_grid">
+          <label nz-radio-button nzValue="timeGridDay">Jour</label>
+          <label nz-radio-button nzValue="dayGridWeek">Semaine</label>
+          <label nz-radio-button nzValue="dayGridMonth">Mois</label>
+      </nz-radio-group>
+
+  </div>
+</div>
+
+<div class="p-3 h-100">
+  <div class='demo-app h-100'>
+      <div class='demo-app-main h-100' style="position: relative;">
+        <nz-spin [nzSpinning]="isDataloading" [nzSize]="'large'">
+          <full-calendar #calendar [options]='calendarParameters'>
+          </full-calendar>
+        </nz-spin>
+
+      </div>
+  </div>
+</div>

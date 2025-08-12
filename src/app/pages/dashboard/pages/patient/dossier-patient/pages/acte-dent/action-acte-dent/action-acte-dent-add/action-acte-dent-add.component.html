@@ -1,0 +1,110 @@
+<!-- soufiane :  this component juste help you to copy input field to use in new Entity -->
+<div style="padding: 12px 15px;">
+    <div class="pb-2 mb-3 mr-0 search-button title-style-ref pos-ntw-btn">
+        <b class="pos-ntw-btn">
+            {{
+            'actionActeDent.add.title' |
+            translateActionActeDent }}</b>
+        <div style="clear: both;"></div>
+    </div>
+    <div>
+        <form [formGroup]="actionActeDentForm" class="form-validate" (submit)="saveActionActeDent(actionActeDentForm.value)" novalidate="">
+            <div class="mb-1 card card-default enoLight card-body ng-scope border-radius-style pb-2-rem">
+                <div class="row">
+                    <!-- start input text -->
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "actionActeDent.dateActe.label"
+                                | translateActionActeDent
+                                }}</label>
+                            <div class="col-12">
+                              <nz-date-picker [(ngModel)]="toDay" [nzFormat]="nzDateConfig.dateTime" formControlName="dateActe" class="form-control eno-typo-size-1" [nzShowTime] = "{nzFormat : 'HH:mm'}"></nz-date-picker>
+
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'actionActeDent.acte.label' | translateActionActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <textarea value="{{acteDent.actesAsString?.trim() }}" disabled rows="3" cols="2" class="form-control form-control-textarea-view input-value-style form-control-view-data eno-typo-size-1" placeholder="Textarea">
+    
+                                </textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "actionActeDent.natureActe.label"
+                              | translateActionActeDent
+                                }}</label>
+                            <div class="col-12">
+
+                                <textarea rows="3" cols="2" formControlName="natureActe" class="form-control eno-typo-size-1" placeholder="Nature d'acte"></textarea>
+                                <!-- <span class="message-requird" *ngIf="
+                                    acteDentForm.controls['code'].hasError(
+                                    'required'
+                                    ) &&
+                                    (acteDentForm.controls['code'].dirty ||
+                                    acteDentForm.controls['code'].touched)
+                                ">{{ "common.message.required" | translate }}</span> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                      <app-dentel (dentalSeleted)="setDentel($event)"></app-dentel>
+                    </div>
+
+                    
+                </div>
+            </div>
+            <div class="sumbit-btn" [ngClass]="{'sumbit-btn-drawer': _mode_ecran===this.mode_ecran.DRAWER}">
+                <div class="sumbit_btn_option">
+                    <button class="float-left mb-1 mr-0 btn-1 btn btn-labeled button-primary-revert" type="button" debounceClick (debounceEvent)="saveActionActeDent(actionActeDentForm.value,saveAndQuit)">
+                        <i class="fa fa-save"></i>
+                        <span class="btn-title">{{ "common.command.save" | translate }}</span>
+                    </button>
+
+                    <button type="button" class="float-left mb-1 mr-0 btn-2 btn btn-labeled button-primary-revert" nz-dropdown [nzDropdownMenu]="sumbit_btn_option" nzPlacement="bottomRight" [nzTrigger]="'click'" (nzVisibleChange)="upDownIcon=$event">
+                        <i nz-icon nzType="down" *ngIf="!upDownIcon" style="font-size: 1rem;"></i>
+                        <i nz-icon nzType="up" nzTheme="outline" *ngIf="upDownIcon"></i>
+                    </button>
+                    <nz-dropdown-menu #sumbit_btn_option="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item class=" btn-subline-parent">
+                                <div class="text-left w-100 btn btn-subline" debounceClick (debounceEvent)="
+                saveActionActeDent(actionActeDentForm.value)
+                            ">
+                                    <i class="mr-2 fa fa-save"></i>
+                                    <span class="btn-title">{{ "common.command.saveAndNew" | translate }}</span>
+                                </div>
+                            </li>
+                            <!-- <li nz-menu-item class=" btn-subline-parent">
+                <div class="text-left w-100 btn btn-subline " (click)="reset()">
+                    <i class="mr-2 fas fa-undo"></i>
+                    <span> {{ "common.command.reset" | translate }}</span>
+                </div>
+            </li> -->
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+
+
+                <button class="float-left ml-2 mr-2 btn button-secondary-white-bg" type="button" (click)="retour()">
+                    {{ "common.command.exit" | translate }}
+                </button>
+                <!-- <button class="float-right ml-2 mr-2 btn btn-secondary button-primary" debounceClick (debounceEvent)="
+                saveActionActeDent(actionActeDentForm.value)
+            ">
+          <span class="btn-label span-float-left"><i class="fas fa-save"></i></span>
+          {{ "common.command.saveAndNew" | translate }}
+      </button> -->
+                <!-- <button class="float-right ml-2 mr-2 btn button-secondary-white-bg" id="reset" type="button" (click)="reset()">
+          <span class="btn-label span-float-left"><i class="fas fa-undo"></i></span>
+          {{ "common.command.reset" | translate }}
+      </button> -->
+            </div>
+            <!-- END BUTTONS -->
+        </form>
+    </div>
+</div>

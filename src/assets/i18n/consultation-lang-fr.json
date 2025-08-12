@@ -1,0 +1,42 @@
+{
+    "consultation": {
+        "name": {
+            "title": "Consultation"
+        },
+        "list": {
+            "title": "Recherche rendez-vous"
+        },
+        "edit": {
+            "title": "Editer rendez-vous"
+        },
+        "add": {
+            "title": "Ajouter rendez-vous"
+        },
+        "view": {
+            "title": "Consulter rendez-vous"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations rendez-vous"
+        },
+        "dateDebut": {
+            "label": "Date de rendez-vous"
+        },
+        "patient": {
+            "label": "Patient"
+        },
+        "acteRdv": {
+            "label": "Acte"
+        },
+        "actif": {
+            "label": "Actif"
+        },
+        "commentaire": {
+            "label": "Commentaire"
+        }
+
+    }
+
+}

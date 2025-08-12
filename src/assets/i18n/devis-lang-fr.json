@@ -1,0 +1,53 @@
+{
+    "devis": {
+        "name": {
+            "title": "Devis"
+        },
+        "list": {
+            "title": "Recherche devis"
+        },
+        "edit": {
+            "title": "Editer devis"
+        },
+        "add": {
+            "title": "Ajouter devis"
+        },
+        "view": {
+            "title": "Consulter devis"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations devis"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateDevis": {
+            "label": "Date devis"
+        },
+        "acte": {
+            "label": "ACTE"
+        },
+        "actif": {
+            "label": "Actif"
+        },
+        "prix": {
+            "label": "À PAYER"
+        },
+        "totalDevis": {
+            "label": "Total"
+        },
+        "numero": {
+            "label": "N° Devis"
+        },
+        "quantite": {
+            "label": "N° Fois"
+        },
+        "dents": {
+            "label": "dents"
+        }
+    }
+
+}

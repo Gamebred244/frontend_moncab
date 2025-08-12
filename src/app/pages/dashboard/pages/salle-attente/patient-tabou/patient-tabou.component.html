@@ -1,0 +1,48 @@
+
+<div class="row">
+  <div class="col-4">
+    <nz-select   [(ngModel)]="selected_dossier_patient" (ngModelChange)="createRdv($event)" [(nzOpen)]="select_" nzShowSearch nzAllowClear [nzDropdownRender]="renderTemplate" nzPlaceHolder="Chercher patient"  class="w-100 form-control eno-typo-size-1">
+      <nz-option *ngFor="let item of listOfDossierPatient" [nzLabel]="item.nomComplet" [nzValue]="item"></nz-option>
+    </nz-select>
+    <ng-template #renderTemplate>
+      <nz-divider></nz-divider>
+      <div class="container">
+        <a class="add-item" (click)="create_patient()"  >
+          <span nz-icon nzType="plus"></span>
+          Ajouter patient
+        </a>
+      </div>
+    </ng-template>
+  </div>
+</div>
+<nz-table [nzData]="listOfData" [nzFrontPagination]="false" [nzShowPagination]="false">
+
+  <tbody cdkDropList (cdkDropListDropped)="drop($event)">
+    <tr *ngFor="let data of listOfData;let index=index" cdkDrag>
+      <td>{{ index+1 }}</td>
+      <td>{{ data.dateDebut }}</td>
+      <td>{{ data.dossierPatient?.nomComplet }}</td>
+      <td>
+        <!-- patient chez medcin -->
+        <span nz-icon nzType="login" nzTheme="outline" style="color:#00b741" *ngIf="dossierPatient?.id === data?.dossierPatient?.id"></span>
+         <!-- next patient -->
+        <span nz-icon nzType="loading" [nzSpin]="true"  nzTheme="outline" *ngIf="dossierPatientNext?.id === data?.dossierPatient?.id"></span>
+
+           <!-- not in room  patient -->
+        <span nz-icon nzType="clock-circle" nzTheme="outline" *ngIf="dossierPatient?.id !== data?.dossierPatient?.id && dossierPatientNext?.id !== data?.dossierPatient?.id && !data.status" (click)="data.status='WAITING'"  style="color:#146bb9"></span>
+          <!-- waiting in room patient -->
+          <span nz-icon [nzType]="'sync'" style="color:#f9c550" *ngIf="dossierPatient?.id !== data?.dossierPatient?.id && dossierPatientNext?.id !== data?.dossierPatient?.id  && data.status==='WAITING'" (click)="data.status='CANCEL'"></span>
+           <!-- cancel patient -->
+        <span nz-icon nzType="close-circle" nzTheme="outline" *ngIf="dossierPatient?.id !== data?.dossierPatient?.id && dossierPatientNext?.id !== data?.dossierPatient?.id  && data.status==='CANCEL'"  (click)="data.status=null" style="color:#cb2124"></span>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-drawer [nzMaskClosable]="false" [nzVisible]="visible_drawer" [nzClosable]="true" (nzOnClose)="closePatient()" [nzZIndex]="20">
+
+  <ng-container *nzDrawerContent>
+      <app-patient-add (close_drawer)="closePatient_($event)"></app-patient-add>
+  </ng-container>
+
+
+</nz-drawer>

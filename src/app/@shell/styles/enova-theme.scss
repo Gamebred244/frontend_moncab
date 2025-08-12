@@ -1,0 +1,51 @@
+/*!
+ *
+ * Angle - Bootstrap Admin Template
+ *
+ * Version: 4.2.2
+ * Author: @themicon_co
+ * Website: http://themicon.co
+ * License: https://wrapbootstrap.com/help/licenses
+ *
+ */
+
+// Bootstrap
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
+// Variables
+@import "variables/variables";
+@import "custom/colors";
+// Layout 
+@import "custom/__layout";
+@import "custom/__breadcrumb";
+@import "custom/__form";
+@import "custom/__media.scss";
+@import "custom/__table.scss";
+@import "custom/__collapse.scss";
+// Common
+// @import "custom/bootstrap-reset";
+// @import "custom/bootstrap-custom";
+@import "custom/button-extra";
+@import "custom/__notification";
+// @import "custom/placeholder";
+@import "custom/cards";
+@import "custom/circles";
+@import "custom/inputs";
+// @import "custom/utils";
+@import "custom/ng-zorro.scss";
+// @import "custom/spinner.scss";
+// @import "custom/font-awsome-pro.scss";
+@import "custom/button-extra";
+// @import "custom/__summernote";
+@import "custom/__modal";
+@import "custom/__drawer";
+@import "custom/__tag";
+@import "custom/__popover";
+// @import "custom/__dropdown";
+@import "custom/__nz_menu_horizontal";
+@import "custom/__date-picker";
+@import "custom/__progress-bar";
+// @import "custom/_full-calendar";
+@import "custom/__step";
+@import "custom/__typo";

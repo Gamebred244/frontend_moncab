@@ -1,0 +1,90 @@
+<div style="padding: 12px 15px;">
+    <div class="mb-3 mr-0 mr-1 search-button title-style-ref" style="padding-bottom: 5px;">
+        <b class="pos-w-btn">
+            {{ 'prescription.view.title' | translatePrescription }}</b>
+        <!-- <button class="float-right mb-1 mr-0 btn btn-labeled height-button border-radius-style button-primary-revert" type="button" routerLink="/referentiel/prescription/add">
+
+            <i nz-icon nzType="plus"  class="mr-2" ></i>
+            {{ 'common.command.add' | translate }}
+        </button> -->
+        <button class="float-right mb-1 ml-2 mr-0 mr-2 btn btn-secondary button-primary" type="button " (click)="editPrescription(prescription)">
+            <!-- <span class="btn-label "><i class="fas fa-edit "></i></span>-->
+
+            <i class="fa fa-edit "></i>
+            <span class="btn-title">{{ 'common.command.edit' | translate }} </span>
+          </button>
+        <button class="float-right ml-2 mr-2 btn button-alert-feedback" type="button " (click)="deletePrescription(prescription.id) ">
+            <!-- <span class="btn-label "><i class="fas fa-trash "></i></span>
+            {{ 'common.command.delete' | translate }} -->
+            <i class="fa fa-trash "></i>
+            <span class="btn-title">{{ 'common.command.delete' | translate }}</span>
+          </button>
+        <div style="clear: both;"></div>
+    </div>
+    <div>
+        <div class="mb-1 card card-default card-body ng-scope border-radius-style pb-2-rem form-view">
+            <div class=row>
+                <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'prescription.datePrescription.label' | translatePrescription }}</label>
+                        <div class="col-12 input-label-style">
+                            <input value="{{ prescription?.datePrescription }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+                 <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                  "prescription.medicamentList.label"
+                  | translatePrescription
+                  }}</label> 
+                  <div class="col-12">
+                      <nz-table #editRowTable nzBordered nzTableLayout="fixed" [nzData]="prescription.prescritpionLineList">
+                          <thead>
+                              <tr>
+                                  <th nzWidth="40%">
+                                      {{ "prescription.medicament.label" | translatePrescription }}
+                                  </th>
+                                  <th nzWidth="40%">{{ "prescription.recommendation.label" | translatePrescription }}</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <tr *ngFor="let data of editRowTable.data" class="editable-row">
+                                  <td>
+                                      <span style="cursor: pointer;" class="text-center d-inline-block">
+                                          {{ data.medicament?.nomCommerciale }}
+                                       </span>
+                                  </td>
+                                  <td>
+                                      <!-- [hidden]="editId !== data.id" (click)="startEdit(data.id)" -->
+                                      <span style="cursor: pointer;" class="text-center d-inline-block">
+                                          {{ data?.recommendation }}
+                                       </span>
+                                      <!-- <input [hidden]="editId !== data.id" type="text" nz-input [(ngModel)]="data.avance" (blur)="stopEdit()" name="acte" /> -->
+                                  </td>
+                                  <!-- <td>
+                                      <div class="editable-cell" [hidden]="editId?.id === data.id" (click)="startEdit(data)">
+                                          {{ data.reste }}
+                                      </div>
+                                      <input [hidden]="editId?.id !== data.id" type="text" nz-input name="reste"  [ngModel]="editId?.reste"  [disabled]="true" (blur)="stopEdit()"   [min]='0'  (keypress)="onlyNumberKey($event)"/>
+                                  </td> -->
+                                 
+                              </tr>
+                          </tbody>
+                      </nz-table>
+                  </div>
+              </div>
+
+        </div>
+        <!-- START BUTTONS -->
+        <div class="sumbit-btn" [ngClass]="{'sumbit-btn-drawer': _mode_ecran===this.mode_ecran.DRAWER}">
+
+            <button class="float-left ml-2 mr-2 btn button-secondary-white-bg" type="button " (click)="retour() ">
+                <span class="btn-title">{{ 'common.command.exit' | translate }}</span>
+            </button>
+        </div>
+    </div>
+</div>

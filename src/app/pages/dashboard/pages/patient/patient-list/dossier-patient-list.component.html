@@ -1,0 +1,141 @@
+<div style="padding: 12px 15px;">
+    <div class="mb-2 mr-1 search-button title-style" style="padding-bottom: 5px;">
+        <b>
+            {{
+            'dossierPatient.name.title' |
+            translateDossierPatient }}</b>
+        <!-- -->
+        <button class="float-right mb-1 mr-0 btn btn-labeled height-button border-radius-style button-primary-revert" type="button" (click)="addDossierPatient()">
+            <!-- <i class="fas fa-plus font-weight-400"></i>  -->
+            <i nz-icon nzType="plus"   ></i>
+            <span class="btn-title">{{ 'common.command.add' | translate }}</span>
+        </button>
+        <div style="clear: both;"></div>
+    </div>
+    <!-- start : here you find all field of searching -->
+    <app-field-searching #field_searching (search)="nzSearch(field_searching.dossierPatientForm.value)" (reset)="reset()"></app-field-searching>
+    <!-- end : here you find all field of searching -->
+
+    <div>
+        <div>
+            <ng-template #header>
+                <div class="nz-table-header-custom">
+                    <div class="mr-2 d-inline-block nz-table-header-total">
+                        {{nzTotalItem}} {{ 'common.label.totalRow' | translate }}
+                    </div>
+                    <!-- les valeurs de filters de rechercher  -->
+                    <span class="d-inline-block border-left border-right nz-table-header-tag" *ngIf="nzListTagCritier && nzListTagCritier.length>0">
+                        <!--  -->
+
+                        <app-horizontal-scroll #h_s>
+                            <ng-container *ngFor="let item of nzListTagCritier">
+                                <nz-tag [nzMode]="'closeable'" (nzOnClose)="nzHandleReset(item.key,field_searching.dossierPatientForm,field_searching.dossierPatientCriteria)"  class="pl-2 pr-2 mr-2 btn" [nzColor]="_colorsService.byName('eno-gray-10')"    >
+                                    {{  item?.title }}
+                                    {{  item?.object?.value }}
+                                    <ng-container [ngSwitch]="item?.key">
+                                        <ng-container *ngSwitchCase="'parametres'">
+                                            {{  item?.list  ? checkBoxListToStr(item?.list,'label') : "" }}
+                                        </ng-container>
+                                        <ng-container *ngSwitchDefault>
+                                            {{  item?.list  ? listToStr(item?.list,'value') : "" }}
+                                        </ng-container>
+                                    </ng-container>
+                                </nz-tag>
+                            </ng-container>
+                        </app-horizontal-scroll>
+                    </span>
+                    <span class="nz-table-header-btn">
+                        <!-- afficher les filters -->
+                        <button class="float-right btn btn-light" type="button" (click)="showCompleteForm=!showCompleteForm" [ngClass]="{'btn-light-focused': showCompleteForm}">
+                            <i nz-icon nzType="filter" nzTheme="outline" ></i>
+                            <span class="btn-title">{{ 'common.command.filter' | translate }} </span>
+                    </button>
+
+                    <button class="float-right btn btn-light" type="button" (click)="reload()">
+                        <i nz-icon nzType="reload" nzTheme="outline"></i>
+                        <span class="btn-title">{{ 'common.command.refresh' | translate }} </span>
+                </button>
+                    <!-- export table  -->
+
+                    <!-- <button nz-dropdown [nzDropdownMenu]="exporter_menu" [nzPlacement]="'bottomLeft'" class="float-right btn btn-light" type="button" [disabled]="!field_searching.dossierPatientForm.valid">
+                            <i nz-icon nzType="cloud-download" nzTheme="outline" class="mr-2 position-relative position-top-1"  ></i>
+                            <span class="btn-title">{{ 'common.command.exporter' | translate }}</span>
+                            <i nz-icon nzType="down" class="ml-2 " ></i>
+                        </button> -->
+                    <!-- supprimer les items   -->
+                    <button type="button" title="{{  'common.label.delete' | translate }}" *ngIf="hasRole('ROLE_EXPORT') && !hasRole('ROLE_REF_PARAMSURVEILLANCE_READ') && nzSelectedList && nzSelectedList?.length > 0" (click)="nzDeleteItem()" class="float-right btn btn-red ">
+                        <!-- <i class="mr-2 fa fa-trash"></i>  -->
+                        <i nz-icon nzType="delete" nzTheme="outline"  ></i>
+                        <span class="btn-title">{{ 'common.command.delete' | translate }}</span>
+                    </button>
+                    </span>
+
+
+
+
+
+
+                </div>
+                <!-- *ngIf="hasRole('ROLE_EXPORT') && nzItemList && nzItemList.length > 0" -->
+                <nz-dropdown-menu #exporter_menu="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item *ngIf="nzItemList && nzItemList.length > 0" (click)="nzExport('dossierPatientDataTable','xls')"> {{ 'common.command.csv' | translate }}</li>
+                        <li nz-menu-item *ngIf="nzItemList && nzItemList.length > 0" (click)="nzExport('dossierPatientDataTable','pdf')"> {{ 'common.command.pdf' | translate }}</li>
+                    </ul>
+                </nz-dropdown-menu>
+                <div *ngIf="showCompleteForm===true" class="container-form">
+                    <ng-container *ngTemplateOutlet="field_searching.form_search"></ng-container>
+                </div>
+            </ng-template>
+            <!--  [nzShowTotal]="dataSize"  [nzScroll]="{ x: '100vw'  }" -->
+            <ng-container *ngTemplateOutlet="header">
+            </ng-container>
+            <nz-pagination class="ant-pagination ant-table-pagination ant-table-pagination-right mini ng-star-inserted" [nzPageIndex]="page" [nzTotal]="dossierPatientSize" nzShowSizeChanger [nzPageSize]="maxResult" (nzPageIndexChange)="onPageIndexChange($event)" (nzPageSizeChange)="onPageSizeChange($event)"></nz-pagination>
+            <div style="padding:30px;">
+
+                <div nz-row [nzGutter]="8">
+                    <div *ngFor="let item of dossierPatientList" nz-col [nzSpan]="8">
+                        <nz-card style="width: 300px;margin-top: 16px" [nzActions]="[actionSetting, actionEdit, actionEllipsis]">
+                            <nz-skeleton [nzActive]="true" [nzLoading]="loading" [nzAvatar]="{ size: 'large' }">
+                              <nz-card-meta
+                                [nzAvatar]="avatarTemplate"
+                                nzTitle="{{ item?.nomComplet}}"
+                                nzDescription="{{item?.telephone1}}"
+                              >
+                            </nz-card-meta>
+                            </nz-skeleton>
+                          </nz-card>
+                          <ng-template #avatarTemplate>
+                            <nz-avatar [nzShape]="'square'" [nzSize]="64" [nzIcon]="'user'" [ngStyle]="{'background-color': item.sexe.name === 'M'? '#146bb9' : '#CC6594'}" ></nz-avatar>
+                          </ng-template>
+                          <ng-template #actionSetting>
+                            <i nz-icon nzType="folder" class="mr-2" nzTheme="outline" (click)="viewDossierPatient(item)"></i>
+                          </ng-template>
+                          <ng-template #actionEdit>
+                            <i nz-icon nzType="eye" class="mr-2" nzTheme="outline" (click)="viewPatient(item)"></i>
+                          </ng-template>
+                          <ng-template #actionEllipsis>
+                            <i nz-icon nzType="edit" class="mr-2" nzTheme="outline" (click)="editPatient(item)"></i>
+                          </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END TABLE -->
+</div>
+
+<nz-drawer [nzMaskClosable]="false" [nzVisible]="visible_drawer" [nzClosable]="true" (nzOnClose)="closeDossierPatient()">
+    <ng-container [ngSwitch]="_action_ecran"  *nzDrawerContent>
+        <ng-container *ngSwitchCase="entity_action.VIEW">
+            <app-dossier-patient-view></app-dossier-patient-view>
+        </ng-container>
+        <ng-container *ngSwitchCase="entity_action.EDIT">
+            <app-dossier-patient-edit></app-dossier-patient-edit>
+        </ng-container>
+        <ng-container *ngSwitchCase="entity_action.ADD">
+            <app-dossier-patient-add></app-dossier-patient-add>
+        </ng-container>
+    </ng-container>
+
+</nz-drawer>

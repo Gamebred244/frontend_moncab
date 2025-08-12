@@ -1,0 +1,41 @@
+{
+	"medicament": {
+		"name": {
+			"title": "Medicament"
+		},
+		"list": {
+			"title": "Recherche medicament"
+		},
+		"edit": {
+			"title": "Editer medicament"
+		},
+		"add": {
+			"title": "Ajouter medicament"
+		},
+		"view": {
+			"title": "Consulter medicament"
+		},
+		"historique": {
+			"title": "Historique des modifications"
+		},
+		"legend": {
+			"info": "Informations medicament"
+		},
+		"code": {
+			"label": "Code"
+		},
+		"libelle": {
+			"label": "Libelle"
+		},
+		"nomcommerciale": {
+			"label": "Nom commerciale"
+		},
+    	"description": {
+			"label": "Description"
+		},
+		"actif": {
+			"label": "Actif"
+		}
+	}
+
+}

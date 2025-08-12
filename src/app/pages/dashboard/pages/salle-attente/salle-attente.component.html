@@ -1,0 +1,59 @@
+<div class="row">
+<div class="col-6"  style="background: #fcfcfc;">
+  <app-cart-dossier-patient> </app-cart-dossier-patient>
+</div>
+<div class="col-6"  style="background: #fcfcfc;" class="col-6 statistic">
+  <div class="col-12 row">
+      <div class="col-4">
+        <nz-card style="  height: 143px;  ">
+          <nz-statistic
+            [nzValue]="(statistic.today)!"
+            [nzTitle]="nzTitle"
+            [nzPrefix]="nzPrefix"
+            [nzSuffix]="nzSuffix"
+            [nzValueStyle]="{ color: '#146bb9' }"
+          ></nz-statistic>
+          <ng-template #nzTitle>Aujourd'hui</ng-template>
+          <ng-template #nzPrefix><i class="fa fa-info"></i></ng-template>
+          <ng-template #nzSuffix>Patient</ng-template>
+        </nz-card>
+      </div>
+      <div class="col-4">
+        <nz-card style="  height: 143px;  ">
+          <nz-statistic
+            [nzValue]="(statistic.wait)!"
+            [nzTitle]="nzTitle_1"
+            [nzPrefix]="nzPrefix_1"
+            [nzSuffix]="nzSuffix"
+            [nzValueStyle]="{ color: '#f9c550' }"
+          ></nz-statistic>
+          <ng-template #nzTitle_1> En attend </ng-template>
+          <ng-template #nzPrefix_1><i class="fas fa-redo"></i></ng-template>
+          <ng-template #nzSuffix>Patient</ng-template>
+        </nz-card>
+      </div>
+      <div class="col-4">
+        <nz-card style="  height: 143px;  ">
+          <nz-statistic
+            [nzValue]="(statistic.complete)!"
+            [nzTitle]="nzTitle_2"
+            [nzPrefix]="nzPrefix_2"
+            [nzSuffix]="nzSuffix"
+            [nzValueStyle]="{ color: '#00b741' }"
+          ></nz-statistic>
+          <ng-template #nzTitle_2>Visite</ng-template>
+          <ng-template #nzPrefix_2><i class="fas fa-check"></i></ng-template>
+          <ng-template #nzSuffix>Patient</ng-template>
+        </nz-card>
+      </div>
+    </div>
+</div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <app-patient-tabou ></app-patient-tabou>
+  </div>
+</div>
+
+

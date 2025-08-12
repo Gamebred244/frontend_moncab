@@ -1,0 +1,15 @@
+.statistic ::ng-deep .ant-card-body{
+  height: 120px;
+}
+.statistic ::ng-deep .ant-statistic-title{
+  font-size: 1.5em;
+  margin-bottom: 20px !important;
+}
+
+.statistic ::ng-deep .ant-statistic-content-value, .statistic ::ng-deep  .ant-statistic-content-prefix{
+  font-size: 1.3em;
+}
+
+.statistic ::ng-deep  .ant-statistic-content-suffix{
+  font-size: 15px;
+}

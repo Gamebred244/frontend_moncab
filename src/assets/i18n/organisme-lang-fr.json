@@ -1,0 +1,38 @@
+{
+	"organisme": {
+		"name": {
+			"title": "Organisme"
+		},
+		"list": {
+			"title": "Recherche organisme"
+		},
+		"edit": {
+			"title": "Editer organisme"
+		},
+		"add": {
+			"title": "Ajouter organisme"
+		},
+		"view": {
+			"title": "Consulter organisme"
+		},
+		"historique": {
+			"title": "Historique des modifications"
+		},
+		"legend": {
+			"info": "Informations organisme"
+		},
+		"code": {
+			"label": "Code"
+		},
+		"libelle": {
+			"label": "Libelle"
+		},
+    	"description": {
+			"label": "Description"
+		},
+		"actif": {
+			"label": "Actif"
+		}
+	}
+
+}

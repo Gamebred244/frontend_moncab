@@ -1,0 +1,44 @@
+{
+    "prescription": {
+        "name": {
+            "title": "Prescription"
+        },
+        "list": {
+            "title": "Recherche prescription"
+        },
+        "edit": {
+            "title": "Editer prescription"
+        },
+        "add": {
+            "title": "Ajouter prescription"
+        },
+        "view": {
+            "title": "Consulter prescription"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations prescription"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "datePrescription": {
+            "label": "Date prescription"
+        },
+        "medicament": {
+            "label": "Medicament"
+        },
+        "actif": {
+            "label": "Actif"
+        },
+        "recommendation": {
+            "label": "Recommendation"
+        }, 
+        "medicamentList": {
+            "label": "Liste des médicaments"
+        }
+    }
+
+}

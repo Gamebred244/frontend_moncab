@@ -1,0 +1,55 @@
+:host {
+    @apply flex flex-col min-h-full;
+}
+
+.layout {
+    min-height: 100vh;
+}
+
+.logo {
+    text-align: center;
+    img {
+        width: 185px;
+        height: 185px;
+    }
+}
+
+nz-header {
+    width: 100%;
+    background: #fcfcfc;
+    padding: 0px;
+}
+
+[nz-menu] {
+    line-height: 64px;
+}
+
+nz-breadcrumb {
+    margin: 13px 15px;
+    width: 24%;
+}
+
+.ant-layout-header,
+.content-1 {
+    height: 47px;
+}
+
+.inner-content {
+    background: #fff;
+    padding: 0px;
+}
+
+nz-footer {
+    text-align: center;
+}
+
+a {
+    text-decoration: initial;
+}
+
+.content-avatar {
+    position: relative;
+    bottom: 12px;
+    right: 5px;
+    float: right;
+}

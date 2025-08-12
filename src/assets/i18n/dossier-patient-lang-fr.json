@@ -1,0 +1,161 @@
+{
+	"dossierPatient": {
+		"name": {
+			"title": "List des patients"
+		},
+		"list": {
+			"title": "Recherche patient"
+		},
+		"edit": {
+			"title": "Editer patient"
+		},
+		"add": {
+			"title": "Ajouter patient"
+		},
+		"view": {
+			"title": "Consulter patient"
+		},
+		"historique": {
+			"title": "Historique des modifications"
+		},
+		"legend": {
+			"info": "Informations patient"
+		},
+		"numPieceIdentite": {
+			"label": "CIN"
+		},
+		"assurer": {
+			"label": "Mutualisé"
+		},
+		"organisme": {
+			"label": "Organisme"
+		},
+		"nom": {
+			"label": "Nom"
+		},
+		"prenom": {
+			"label": "Prénom"
+		},
+		"username": {
+			"label": "Nom d'patient"
+		},
+		"password": {
+			"label": "Mot de passe"
+		},
+		"enabled": {
+			"label": "Activer"
+		},
+		"resetPassword": {
+			"label": "Réinitialiser le mot de passe"
+		},
+		"oldPassword": {
+			"label": "Ancien mot de passe"
+		},
+		"newPassword": {
+			"label": "Nouveau mot de passe"
+		},
+		"personnel": {
+			"label": "Personnel"
+		},
+		"etablissement": {
+			"label": "Etablissement"
+		},
+		"laboratoire": {
+			"label": "Laboratoire"
+		},
+		"service": {
+			"label": "Service"
+		},
+		"telephone": {
+			"label": "Téléphone"
+		},
+		"sexe": {
+			"label": "Sexe"
+		},
+		"dateNaissance": {
+			"label": "Date de naissance"
+		},
+		"profil": {
+			"label": "Profil"
+		},
+		"actif": {
+			"label": "Actif"
+		},
+		"montantTotalPaye": {
+			"label": "Montant payé"
+		},
+		"montantTotalAPaye": {
+			"label": "Montant total a payé"
+		},
+		"montantTotalRestant": {
+			"label": "Reste a payer"
+		},
+		"action": {
+      "visualiser": "Visualiser Dossier"
+		}
+	},
+  "consultation": {
+
+		"observation": {
+			"label": "Observation"
+		},
+		"diabetes": {
+			"label": "Diabetes"
+		},
+		"maladie": {
+			"label": "maladie"
+		},
+		"maladieDiabetique": {
+			"label": "Diabète"
+		},
+		"maladieHta": {
+			"label": "HTA"
+		},
+		"maladieCardiaque": {
+			"label": "Cardiovasculaire"
+		},
+		"autreMaladie": {
+			"label": "Autre maladie"
+		},
+        "sousMedicament": {
+            "label": "Sous médicament"
+        },
+		"oldPassword": {
+			"label": "Ancien mot de passe"
+		},
+		"newPassword": {
+			"label": "Nouveau mot de passe"
+		},
+		"personnel": {
+			"label": "Personnel"
+		},
+		"etablissement": {
+			"label": "Etablissement"
+		},
+		"laboratoire": {
+			"label": "Laboratoire"
+		},
+		"service": {
+			"label": "Service"
+		},
+		"telephone": {
+			"label": "Téléphone"
+		},
+		"sexe": {
+			"label": "Sexe"
+		},
+		"dateNaissance": {
+			"label": "Date de naissance"
+		},
+		"profil": {
+			"label": "Profil"
+		},
+		"actif": {
+			"label": "Actif"
+		},
+		"action": {
+      "visualiser": "Visualiser Dossier"
+		}
+	}
+
+}

@@ -1,0 +1,191 @@
+{
+    "acteDent": {
+        "name": {
+            "title": "Acte"
+        },
+        "list": {
+            "title": "Recherche Acte"
+        },
+        "edit": {
+            "title": "Editer Acte"
+        },
+        "add": {
+            "title": "Ajouter Acte"
+        },
+        "view": {
+            "title": "Consulter Acte"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations Acte"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateActe": {
+            "label": "Date d'acte"
+        },
+        "acteRdv": {
+            "label": "Acte"
+        },
+        "descritption": {
+            "label": "Descritption"
+        },
+        "actes": {
+            "label": "Actes"
+        },
+        "aPayer": {
+            "label": "À Payer"
+        },
+        "avance": {
+            "label": "Avance"
+        },
+        "reste": {
+            "label": "Reste"
+        },
+        "assuranceRempli": {
+            "label": "Assurance remplie"
+        },
+        "commentaire": {
+            "label": "Commentaire"
+        },
+        "actif": {
+            "label": "Status payment"
+        },
+        "encaissement": {
+            "label": "Liste des encaissements"
+        },
+        "seance": {
+            "label": "Liste des séances"
+        },
+        "dent": {
+            "label": "Dents"
+        }
+    },
+    "encaissement": {
+        "name": {
+            "title": "Encaissement"
+        },
+        "list": {
+            "title": "Recherche encaissement"
+        },
+        "edit": {
+            "title": "Editer encaissement"
+        },
+        "add": {
+            "title": "Nouvelle encaissement"
+        },
+        "view": {
+            "title": "Consulter encaissement"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations encaissement"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateEncaissement": {
+            "label": "Date d'encaissement"
+        },
+        "medicament": {
+            "label": "Medicament"
+        },
+        "actif": {
+            "label": "Actif"
+        },
+        "recommendation": {
+            "label": "Recommendation"
+        },
+        "aPayer": {
+            "label": "Montant encaissé"
+        },
+        "montantPayer": {
+            "label": "Montant payé"
+        },
+        "montantReste": {
+            "label": "Montant restant"
+        },
+        "numero": {
+            "label": "N° Encaissement"
+        },
+        "acte": {
+            "label": "Acte"
+        },
+        "actes": {
+            "label": "Liste des actes à encaissement"
+        },
+        "totalEncaissement": {
+            "label": "Total"
+        },
+        "dateActe": {
+            "label": "Date d'acte"
+        }
+    },
+    "actionActeDent": {
+        "name": {
+            "title": "Acte"
+        },
+        "list": {
+            "title": "Recherche Acte"
+        },
+        "edit": {
+            "title": "Editer Acte"
+        },
+        "add": {
+            "title": "Nouvelle séance"
+        },
+        "view": {
+            "title": "Consulter Acte"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations Acte"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateActe": {
+            "label": "Date d'acte"
+        },
+        "acte": {
+            "label": "Acte"
+        },
+        "descritption": {
+            "label": "Descritption"
+        },
+        "actes": {
+            "label": "Actes"
+        },
+        "aPayer": {
+            "label": "À Payer"
+        },
+        "avance": {
+            "label": "Avance"
+        },
+        "reste": {
+            "label": "Reste"
+        },
+        "assuranceRempli": {
+            "label": "Assurance remplie"
+        },
+        "natureActe": {
+            "label": "Nature d'acte"
+        },
+        "actif": {
+            "label": "Status payment"
+        },
+        "encaissement": {
+            "label": "Liste des encaissements"
+        },
+        "dent": {
+            "label": "Dents"
+        }
+    }
+}

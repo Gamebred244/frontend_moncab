@@ -1,0 +1,136 @@
+{
+    "facture": {
+        "name": {
+            "title": "Facture"
+        },
+        "list": {
+            "title": "Recherche facture"
+        },
+        "edit": {
+            "title": "Editer facture"
+        },
+        "add": {
+            "title": "Ajouter facture"
+        },
+        "view": {
+            "title": "Consulter facture"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations facture"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateFacture": {
+            "label": "Date de la facture"
+        },
+        "medicament": {
+            "label": "Medicament"
+        },
+        "actif": {
+            "label": "Actif"
+        },
+        "recommendation": {
+            "label": "Recommendation"
+        },
+        "aPayer": {
+            "label": "À Payer"
+        },
+        "montantPayer": {
+            "label": "Montant payé"
+        },
+        "montantRestant": {
+            "label": "Montant restant"
+        },
+        "statusFacture": {
+            "label": "Status"
+        },
+        "numero": {
+            "label": "N° Facture"
+        },
+        "acte": {
+            "label": "Acte"
+        },
+        "actes": {
+            "label": "Liste des actes à facture"
+        },
+        "encaissement": {
+            "label": "Liste des encaissements"
+        },
+        "totalFacture": {
+            "label": "Total de la facture"
+        },
+        "montantReste": {
+            "label": "Montat restant"
+        },
+        "dateActe": {
+            "label": "Date d'acte"
+        }
+    },
+    "encaissement": {
+      "name": {
+          "title": "Encaissement"
+      },
+      "list": {
+          "title": "Recherche encaissement"
+      },
+      "edit": {
+          "title": "Editer encaissement"
+      },
+      "add": {
+          "title": "Ajouter encaissement"
+      },
+      "view": {
+          "title": "Consulter encaissement"
+      },
+      "historique": {
+          "title": "Historique des modifications"
+      },
+      "legend": {
+          "info": "Informations encaissement"
+      },
+      "code": {
+          "label": "Code"
+      },
+      "dateEncaissement": {
+          "label": "Date d'encaissement"
+      },
+      "medicament": {
+          "label": "Medicament"
+      },
+      "actif": {
+          "label": "Actif"
+      },
+      "recommendation": {
+          "label": "Recommendation"
+      },
+      "aPayer": {
+          "label": "Montant encaissé"
+      },
+      "montantPayer": {
+          "label": "Montant payé"
+      },
+      "montantReste": {
+          "label": "Montant restant"
+      },
+      "numero": {
+          "label": "N° Encaissement"
+      },
+      "acte": {
+          "label": "Acte"
+      },
+      "actes": {
+          "label": "Liste des actes à encaissement"
+      },
+      "totalEncaissement": {
+          "label": "Total"
+      },
+      "dateActe": {
+          "label": "Date d'acte"
+      }
+  }
+
+}

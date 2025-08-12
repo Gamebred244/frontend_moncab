@@ -1,0 +1,27 @@
+<div style="background-color: #fcfcfc;">
+    <app-cart-dossier-patient ></app-cart-dossier-patient>
+    <div>
+        <nz-tabset nzLinkRouter class="pl-2 " centered [nzTabPosition]="'top'">
+            <nz-tab>
+                <a class="text-decoration-none" *nzTabLink nz-tab-link routerLink="/dashboard/patient/dossier_patient/{{dossier_patient_id}}/daignostic">Consultation</a>
+
+            </nz-tab>
+            <nz-tab>
+                <a class="text-decoration-none" *nzTabLink nz-tab-link routerLink="/dashboard/patient/dossier_patient/{{dossier_patient_id}}/acte-dent/list" [queryParams]="{ b_: dossier_patient_id }">Actes</a>
+            </nz-tab>
+
+            <nz-tab>
+                <a class="text-decoration-none" *nzTabLink nz-tab-link routerLink="/dashboard/patient/dossier_patient/{{dossier_patient_id}}/prescription/list" [queryParams]="{ b_: dossier_patient_id }">Prescription</a>
+            </nz-tab>
+            <nz-tab>
+                <a class="text-decoration-none" *nzTabLink nz-tab-link routerLink="/dashboard/patient/dossier_patient/{{dossier_patient_id}}/facture/list" [queryParams]="{ b_: dossier_patient_id }">Facture</a>
+            </nz-tab>
+
+              <nz-tab>
+                <a class="text-decoration-none" *nzTabLink nz-tab-link routerLink="/dashboard/patient/dossier_patient/{{dossier_patient_id}}/devis/list" [queryParams]="{ b_: dossier_patient_id }">Devis</a>
+              </nz-tab>
+
+        </nz-tabset>
+        <router-outlet></router-outlet>
+    </div>
+</div>

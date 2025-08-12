@@ -1,0 +1,89 @@
+<!-- START form for searching -->
+<ng-template #form_search>
+    <div class="card card-default col-12 ">
+        <div style="padding: 15px 15px 0px;">
+            <span class="eno-gray-1 eno-typo-size-18px-1rem font-weight-600">{{ 'common.legend.search' | translate
+                }}</span>
+
+        </div>
+
+        <form [formGroup]="medicamentForm" (keydown.enter)="search.emit('')" (submit)="search.emit('')">
+            <!-- <div class="card-body bt"> -->
+
+            <div class="enoLight card-body ng-scope border-radius-style border-style box-shadow-style " >
+                <div class="row">
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label font-weight-normal">{{
+                                'medicament.code.label' |
+                                translateMedicament }}</label>
+                            <div class="col-12">
+                                <ng-container *ngTemplateOutlet="code"></ng-container>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label font-weight-normal">{{
+                                'medicament.libelle.label' |
+                                translateMedicament }}</label>
+                            <div class="col-12">
+                                <ng-container *ngTemplateOutlet="libelle"></ng-container>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- </div> -->
+
+            <div class="text-right card-footer enoLight d-flex justify-content-between align-items-center" >
+                <div class="text-left" *ngIf="!showMoreForm" style="color: #0052CC;cursor:pointer"> <span
+                        style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm"></span></div>
+                <div class="text-left" *ngIf="showMoreForm" style="color: #0052CC;cursor:pointer"> <span
+                        style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm">
+                        </span></div>
+                <!-- <div class="text-left" *ngIf="!showMoreForm" style="color: #0052CC;cursor:pointer">+ <span style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm"> Plus
+                            des filtres</span></div>
+                <div class="text-left" *ngIf="showMoreForm" style="color: #0052CC;cursor:pointer">- <span style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm">
+                            Moins de filtres</span></div> -->
+                <div>
+                    <button class="ml-1 mr-2 btn button-secondary" type="button" (click)="reset.emit('')">
+                        <i class="mr-2 fa fa-undo"></i>
+                        <span class="btn-title">{{ 'common.command.reset' | translate }}</span>
+                    </button>
+                    <button class="ml-2 mr-2 btn btn-secondary button-primary" type="submit" [disabled]="!medicamentForm.valid">
+                        <i class="mr-2 fa fa-search"></i>
+                        <span class="btn-title">{{ 'common.command.search' | translate }}</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</ng-template>
+<!-- END form for searching -->
+
+<!-- all input of form -->
+
+
+<ng-template #code>
+    <div [formGroup]="medicamentForm">
+        <input type="text" class="form-control input-text-style input-style w-100 eno-typo-size-18px-1rem" placeholder="Code" formControlName="codeLike">
+    </div>
+</ng-template>
+<ng-template #libelle>
+    <div [formGroup]="medicamentForm">
+        <input type="text" class="form-control input-text-style input-style w-100 eno-typo-size-18px-1rem" placeholder="Libelle" formControlName="libelleLike">
+    </div>
+</ng-template>
+<ng-template #actif>
+    <div [formGroup]="medicamentForm">
+        <nz-select formControlName="actifLike" nzShowSearch nzAllowClear nzPlaceHolder="actif" class="w-100 form-control eno-typo-size-1">
+            <nz-option [nzLabel]="'common.select.notset' | translate" nzValue=null></nz-option>
+            <nz-option [nzLabel]="'common.text.yes' | translate" nzValue="true"></nz-option>
+            <nz-option [nzLabel]="'common.text.no' | translate" nzValue="false"></nz-option>
+        </nz-select>
+    </div>
+</ng-template>
+<!-- end all input form -->

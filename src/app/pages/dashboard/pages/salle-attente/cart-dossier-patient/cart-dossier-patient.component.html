@@ -1,0 +1,64 @@
+<div class="pl-2 pr-2 col-12">
+  <div class="p-2 m-0 mb-3 row card-dossier-patient" *ngIf="dossierPatient">
+      <div class="col-md-4 d-none d-md-block d-lg-block">
+
+          <div [ngStyle]="{'background-color': dossierPatient.sexe.name === 'M'? '#146bb9' : '#CC6594','border-radius': '3px','height': '100%'}"
+              class="col-md-12 justify-content-center d-flex align-items-center" *ngIf="!dossierPatient?.photo">
+              <i style="color: white;font-size: 35px;" class="fa fa-user size-icon"></i>
+          </div>
+      </div>
+      <div class="col-md-8">
+          <div class="row">
+              <div class="col-md-12">
+                  <h4 class="m0">
+                      <i title="{{dossierPatient?.sexe.displayText}}" *ngIf="dossierPatient?.sexe?.name==='F' " class="fa fa-venus "></i>
+                      <i  title="{{dossierPatient?.sexe.displayText}}" *ngIf="dossierPatient?.sexe?.name==='M' " class="fa fa-mars "></i>
+                      <strong *ngIf="dossierPatient?.nom || dossierPatient?.prenom"
+                          class="text-bold"> {{dossierPatient?.nom + " " + dossierPatient?.prenom }}</strong>
+
+                  </h4>
+              </div>
+              <div   class="col-md-12 col-lg-12">
+                  <div class="row ">
+                      <div class="col-md-12">
+                        <div class="row">
+                            <label class="mb-0 control-label-view col-md-5 col-5">Age </label>
+                            <div class=" col-md-4 col-4" *ngIf="dossierPatient?.age">  {{dossierPatient?.age}} </div>
+                            <div class=" col-md-4 col-4" *ngIf="!dossierPatient?.age">  Non définie </div>
+
+                        </div>
+                        <div class="row">
+                            <label class="mb-0 control-label-view col-md-5 col-5">Telephone </label>
+                            <div class=" col-md-4 col-4" *ngIf="dossierPatient?.telephone1">  {{dossierPatient?.telephone1}} </div>
+                            <div class=" col-md-4 col-4" *ngIf="!dossierPatient?.telephone1">  Non définie </div>
+                        </div>
+                          <div class="row" *ngIf="dossierPatient?.organisme">
+                              <label class="mb-0 control-label-view col-md-5 col-5">Organisme </label>
+                              <div class=" col-md-4 col-4" *ngIf="dossierPatient?.assurance">  {{dossierPatient?.organisme?.libelle}} </div>
+                              <div class=" col-md-4 col-4" *ngIf="!dossierPatient?.assurance"> Non mutualiser  </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-8 col-lg-8">
+
+                <button  class=" btn btn-labeled button-primary-revert"  *ngIf="dossierPatientPrv.id!==dossierPatient.id">
+                  <i class="fas fa-angle-left prv"></i>
+                </button>
+                <button  class="float-right  btn btn-labeled button-primary-revert" *ngIf="dossierPatientNext.id!==dossierPatient.id">
+                  <i class="fas fa-angle-right next"></i>
+                </button>
+              </div>
+              <div class="col-md-4 col-lg-4">
+                <!-- <button nz-button nzLoading nzType="primary" nzShape="circle"></button> -->
+                <button class="float-right mb-1 mr-0 btn-1 btn btn-labeled button-primary-revert" type="button" (click)="patientEntrent(dossierPatient)" >
+
+                    <span class="btn-title">Visite</span>
+                </button>
+
+              </div>
+
+          </div>
+      </div>
+  </div>
+</div>

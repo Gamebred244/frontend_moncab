@@ -1,0 +1,44 @@
+{
+	"acteRdv": {
+		"name": {
+			"title": "Acte"
+		},
+		"list": {
+			"title": "Recherche acte"
+		},
+		"edit": {
+			"title": "Editer acte"
+		},
+		"add": {
+			"title": "Ajouter acte"
+		},
+		"view": {
+			"title": "Consulter acte"
+		},
+		"historique": {
+			"title": "Historique des modifications"
+		},
+		"legend": {
+			"info": "Informations acte"
+		},
+		"code": {
+			"label": "Code"
+		},
+		"libelle": {
+			"label": "Libelle"
+		},
+    "description": {
+			"label": "Description"
+		},
+		"actif": {
+			"label": "Actif"
+		},
+		"tarification": {
+			"label": "Tarification"
+		},
+		"cotation": {
+			"label": "Cotation"
+		}
+	}
+
+}

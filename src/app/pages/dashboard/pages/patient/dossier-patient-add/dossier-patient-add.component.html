@@ -1,0 +1,218 @@
+<!-- soufiane :  this component juste help you to copy input field to use in new Entity -->
+<div style="padding: 12px 15px;">
+    <div class="pb-2 mb-3 mr-0 search-button title-style-ref pos-ntw-btn">
+        <b class="pos-ntw-btn">
+            {{
+            'dossierPatient.add.title' |
+            translateDossierPatient }}</b>
+        <div style="clear: both;"></div>
+    </div>
+    <div>
+        <form [formGroup]="dossierPatientForm" class="form-validate" (submit)="saveDossierPatient(dossierPatientForm.value , true)" novalidate="">
+            <div class="mb-1 card card-default enoLight card-body ng-scope border-radius-style pb-2-rem">
+                <div class="row">
+                    <!-- start input text -->
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.nom.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+
+                                <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="nom" formControlName="nom" />
+                                <span class="message-requird" *ngIf="
+                                    dossierPatientForm.controls['nom'].hasError(
+                                    'required'
+                                    )&&
+                                    (dossierPatientForm.controls['nom'].dirty ||
+                                    dossierPatientForm.controls['nom'].touched)
+                                ">{{ "common.message.required" | translate }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.prenom.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+
+                                <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="prenom" formControlName="prenom" />
+                                <span class="message-requird" *ngIf="
+                                        dossierPatientForm.controls['prenom'].hasError(
+                                        'required'
+                                        )&&
+                                        (dossierPatientForm.controls['prenom'].dirty ||
+                                        dossierPatientForm.controls['prenom'].touched)
+                                    ">{{ "common.message.required" | translate }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                     <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.dateNaissance.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+                                <nz-date-picker [nzPlaceHolder] = "nzDateConfig.date" [nzFormat]="nzDateConfig.date" formControlName="dateNaissance" class="form-control eno-typo-size-1"></nz-date-picker>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.sexe.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+                                <nz-select nzPlaceHolder="Sexe" formControlName="sexe" nzShowSearch nzAllowClear class="w-100 form-control eno-typo-size-1">
+                                    <nz-option *ngFor="let item of sexeList" [nzLabel]="item.displayText" [nzValue]="item"></nz-option>
+                                </nz-select>
+                                <span class="message-requird" *ngIf="
+                                    dossierPatientForm.controls['sexe'].hasError(
+                                    'required'
+                                    )&&
+                                    (dossierPatientForm.controls['sexe'].dirty ||
+                                    dossierPatientForm.controls['sexe'].touched)
+                                ">{{ "common.message.required" | translate }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                  <!-- start input text -->
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.telephone.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+
+                                <input type="text" (keypress)="onKeypressEvent($event)" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="0600000000" formControlName="telephone1" />
+                                <span class="message-requird" *ngIf="
+                                    dossierPatientForm.controls['telephone1'].hasError(
+                                    'pattern'
+                                    )&&
+                                    (dossierPatientForm.controls['telephone1'].dirty ||
+                                    dossierPatientForm.controls['telephone1'].touched)
+                                ">{{ "common.message.valid.phone" | translate }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.numPieceIdentite.label"
+                                | translateDossierPatient
+                                }}</label>
+                            <div class="col-12">
+                                <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="numPieceIdentite" formControlName="numPieceIdentite" />
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.assurer.label"
+                                | translateDossierPatient
+                            }}</label>
+                            <div class="col-12 other-input-center">
+                                <label class="switch input-label-style ">
+                                <input type="checkbox" formControlName="assurance" class="input-value-style eno-typo-size-18px-1rem"/>
+                                <span></span>
+                            </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "dossierPatient.actif.label"
+                                | translateDossierPatient
+                            }}</label>
+                            <div class="col-12 other-input-center">
+                                <label class="switch input-label-style ">
+                                <input type="checkbox" formControlName="actif" class="input-value-style eno-typo-size-18px-1rem"/>
+                                <span></span>
+                            </label>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+
+                <div class="row" *ngIf="dossierPatientForm.controls['assurance'].value">
+                   <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                       <div class="form-group row ">
+                           <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                               "dossierPatient.organisme.label"
+                               | translateDossierPatient
+                               }}</label>
+                           <div class="col-12">
+                               <nz-select nzPlaceHolder="Organisme" formControlName="organisme" nzShowSearch nzAllowClear class="w-100 form-control eno-typo-size-1">
+                                   <nz-option *ngFor="let item of organismeList" [nzLabel]="item.label" [nzValue]="item.id"></nz-option>
+                               </nz-select>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+                <!-- START BUTTONS -->
+
+            </div>
+            <div class="sumbit-btn" [ngClass]="{'sumbit-btn-drawer': _mode_ecran===this.mode_ecran.DRAWER}">
+                <div class="sumbit_btn_option">
+                    <button class="float-left mb-1 mr-0 btn-1 btn btn-labeled button-primary-revert" type="button" debounceClick (debounceEvent)="saveDossierPatient(dossierPatientForm.value,saveAndQuit)">
+                        <i class="fa fa-save"></i>
+                        <span class="btn-title">{{ "common.command.save" | translate }}</span>
+                    </button>
+
+                    <button type="button" class="float-left mb-1 mr-0 btn-2 btn btn-labeled button-primary-revert" nz-dropdown [nzDropdownMenu]="sumbit_btn_option" nzPlacement="bottomRight" [nzTrigger]="'click'" (nzVisibleChange)="upDownIcon=$event">
+                        <i nz-icon nzType="down" *ngIf="!upDownIcon" style="font-size: 1rem;"></i>
+                        <i nz-icon nzType="up" nzTheme="outline" *ngIf="upDownIcon"></i>
+                    </button>
+                    <nz-dropdown-menu #sumbit_btn_option="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item class=" btn-subline-parent">
+                                <div class="text-left w-100 btn btn-subline" debounceClick (debounceEvent)="
+                saveDossierPatient(dossierPatientForm.value)
+                            ">
+                                    <i class="mr-2 fa fa-save"></i>
+                                    <span class="btn-title">{{ "common.command.saveAndNew" | translate }}</span>
+                                </div>
+                            </li>
+                            <!-- <li nz-menu-item class=" btn-subline-parent">
+                <div class="text-left w-100 btn btn-subline " (click)="reset()">
+                    <i class="mr-2 fas fa-undo"></i>
+                    <span> {{ "common.command.reset" | translate }}</span>
+                </div>
+            </li> -->
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+
+
+                <button class="float-left ml-2 mr-2 btn button-secondary-white-bg" type="button" (click)="retour()">
+                    {{ "common.command.exit" | translate }}
+                </button>
+                <!-- <button class="float-right ml-2 mr-2 btn btn-secondary button-primary" debounceClick (debounceEvent)="
+                saveDossierPatient(dossierPatientForm.value)
+            ">
+          <span class="btn-label span-float-left"><i class="fas fa-save"></i></span>
+          {{ "common.command.saveAndNew" | translate }}
+      </button> -->
+                <!-- <button class="float-right ml-2 mr-2 btn button-secondary-white-bg" id="reset" type="button" (click)="reset()">
+          <span class="btn-label span-float-left"><i class="fas fa-undo"></i></span>
+          {{ "common.command.reset" | translate }}
+      </button> -->
+            </div>
+            <!-- END BUTTONS -->
+        </form>
+    </div>
+</div>

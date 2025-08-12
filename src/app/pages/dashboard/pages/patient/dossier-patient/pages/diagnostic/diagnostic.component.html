@@ -1,0 +1,170 @@
+<div class="row pl-2 ">
+  <div class="col-6">
+    <nz-card style="padding:5px;" [nzBodyStyle]="{'padding':'10px 5px'}">
+      <div >
+        <div class="pb-2 mb-3 mr-0 search-button title-style-ref pos-ntw-btn">
+            <b class="pos-ntw-btn">
+                <!-- {{ 'daignostic.add.title' |
+                translateDossierPatient }} -->
+                Maladies à signaler
+              </b>
+            <div style="clear: both;"></div>
+        </div>
+        <div>
+            <form [formGroup]="daignosticForm" class="form-validate" (submit)="saveDaignostic(daignosticForm.value)" novalidate="">
+                <div class="mb-1 card card-default enoLight card-body ng-scope border-radius-style pb-2-rem">
+                  <div class="row">
+                        <div class="col-sm-12 pb-2">
+                            <div class="form-group row">
+                                <div class="col-2">
+                                  <div class="other-input-center">
+                                      <label class="switch input-label-style ">
+                                          <input type="checkbox" formControlName="maladieDiabetique" class="input-value-style eno-typo-size-1"/>
+                                          <span></span>
+                                      </label>
+                                  </div>
+                                </div>
+                                <label class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                    "consultation.maladieDiabetique.label"
+                                    | translateDossierPatient
+                                    }}</label>
+                                <div class="col-6" *ngIf="daignosticForm.controls['maladieDiabetique'].value">
+                                  <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="Type diabète" formControlName="diabetes" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <nz-divider></nz-divider>
+                        
+                        <div class="col-sm-12 pb-2">
+                          <div class="form-group row">
+                              <div class="col-2">
+                                <div class="other-input-center">
+                                    <label class="switch input-label-style ">
+                                        <input type="checkbox" formControlName="maladieHta" class="input-value-style eno-typo-size-1"/>
+                                        <span></span>
+                                    </label>
+                                </div>
+                              </div>
+                              <label class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                  "consultation.maladieHta.label"
+                                  | translateDossierPatient
+                                  }}</label>
+
+                                 
+                                    <div class="col-2" *ngIf="daignosticForm.controls['maladieHta'].value">
+                                      <div class="other-input-center">
+                                          <label class="switch input-label-style ">
+                                              <input type="checkbox" formControlName="htaSousMedicament" class="input-value-style eno-typo-size-1"/>
+                                              <span></span>
+                                          </label>
+                                      </div>
+                                    </div>
+                                    <label *ngIf="daignosticForm.controls['maladieHta'].value" class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                        "consultation.sousMedicament.label"
+                                        | translateDossierPatient
+                                        }}</label>   
+ 
+                          </div>
+                        </div>
+
+                        <nz-divider></nz-divider>
+
+                        <div class=" col-sm-12 pb-2">
+                          <div class="form-group row">
+                              <div class="col-2">
+                                <div class="other-input-center">
+                                    <label class="switch input-label-style ">
+                                        <input type="checkbox" formControlName="maladieCardiaque" class="input-value-style eno-typo-size-1"/>
+                                        <span></span>
+                                    </label>
+                                </div>
+                              </div>
+                              <label class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                  "consultation.maladieCardiaque.label"
+                                  | translateDossierPatient
+                                  }}</label>
+
+                                  <div class="col-2" *ngIf="daignosticForm.controls['maladieCardiaque'].value">
+                                    <div class="other-input-center">
+                                        <label class="switch input-label-style ">
+                                            <input type="checkbox" formControlName="cardiaqueSousMedicament" class="input-value-style eno-typo-size-1"/>
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <label *ngIf="daignosticForm.controls['maladieCardiaque'].value" class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                      "consultation.sousMedicament.label"
+                                      | translateDossierPatient
+                                      }}</label>  
+                          </div>
+                        </div>
+
+                        <nz-divider></nz-divider>
+
+                        <div class=" col-sm-12 pb-2">
+                          <div class="form-group row">
+                              <div class="col-2">
+                                <div class="other-input-center">
+                                    <label class="switch input-label-style ">
+                                        <input type="checkbox" formControlName="autreMaladie" class="input-value-style eno-typo-size-1"/>
+                                        <span></span>
+                                    </label>
+                                </div>
+                              </div>
+                              <label class="col-4 col-form-label col-form-label-form input-label-style">{{
+                                  "consultation.autreMaladie.label"
+                                  | translateDossierPatient
+                                  }}</label>
+                              <div class="col-6"  *ngIf="daignosticForm.controls['autreMaladie'].value">
+                                <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="A préciser" formControlName="maladie" />
+                              </div>
+                          </div>
+                        </div>
+                  </div>
+                </div>
+                <div class="mb-1 card card-default enoLight card-body ng-scope border-radius-style pb-2-rem">
+                  <div class=" col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-3 col-form-label col-form-label-form input-label-style">{{
+                            "consultation.observation.label"
+                            | translateDossierPatient
+                            }}</label>
+                        <div class="col-9">
+                          <textarea rows="3" cols="2" formControlName="observation" class="form-control eno-typo-size-1" placeholder="Observation"></textarea>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="sumbit-btn" >
+                    <div class="sumbit_btn_option">
+                        <button class="float-right mb-1 mr-0 btn-1 btn btn-labeled button-primary-revert" type="button" debounceClick (debounceEvent)="saveDaignostic(daignosticForm.value)">
+                            <i class="fa fa-save"></i>
+                            <span class="btn-title">{{ "common.command.save" | translate }}</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- END BUTTONS -->
+            </form>
+        </div>
+    </div>
+  </nz-card>
+  </div>
+  <div class="col-6">
+      <nz-card  class="w-100 h-100" [nzBodyStyle]="{'padding':'10px 5px'}">
+        <div >
+          <div class="pb-2 mb-3 mr-0 search-button title-style-ref pos-ntw-btn">
+              <b class="pos-ntw-btn">
+                  <!-- {{ 'daignostic.add.title' |
+                  translateDossierPatient }} -->
+                  Acte
+                </b>
+              <div style="clear: both;"></div>
+          </div>
+          <div>
+            <app-dentel [read_only]="true"  class="w-100" ></app-dentel>
+          </div>
+        </div>
+      </nz-card>
+  </div>
+</div>

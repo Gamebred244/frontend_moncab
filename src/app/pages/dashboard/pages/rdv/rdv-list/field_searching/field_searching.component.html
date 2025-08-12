@@ -1,0 +1,139 @@
+<!-- START form for searching -->
+<ng-template #form_search>
+    <div class="card card-default col-12 ">
+        <div style="padding: 15px 15px 0px;">
+            <span class="eno-gray-1 eno-typo-size-18px-1rem font-weight-600">{{ 'common.legend.search' | translate
+                }}</span>
+
+        </div>
+
+        <form [formGroup]="rdvForm" (keydown.enter)="search.emit('')" (submit)="search.emit('')">
+            <!-- <div class="card-body bt"> -->
+
+            <div class="enoLight card-body ng-scope border-radius-style border-style box-shadow-style ">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                            <div class="form-group row ">
+                                <label class="col-12 col-form-label font-weight-normal">{{ 'rdv.dateDebut.label' | translateRdv }}</label>
+                                <div class="col-12 select-input">
+                                    <!-- nzFormat="dd/MM/yyyy HH:mm" [nzShowTime]="{ nzFormat: 'HH:mm' }" -->
+                                    <ng-container *ngTemplateOutlet="dateDebut; context: { $implicit: 'from' }"></ng-container>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                            <div class="form-group row ">
+                                <label class="col-12 col-form-label font-weight-normal">Et</label>
+                                <div class="col-12 select-input">
+                                    <!-- nzFormat="dd/MM/yyyy HH:mm" [nzShowTime]="{ nzFormat: 'HH:mm' }" -->
+                                    <ng-container *ngTemplateOutlet="dateDebut; context: { $implicit: 'to' }"></ng-container>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label font-weight-normal">{{
+                              'rdv.patient.label' |
+                              translateRdv }}</label>
+                            <div class="col-12">
+                                <ng-container *ngTemplateOutlet="dossierPatient"></ng-container>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                        <div class="form-group row ">
+                            <label class="col-12 col-form-label font-weight-normal">{{
+                              'rdv.acteRdv.label' |
+                              translateRdv }}</label>
+                            <div class="col-12">
+                                <ng-container *ngTemplateOutlet="actes"></ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- </div> -->
+
+            <div class="text-right card-footer enoLight d-flex justify-content-between align-items-center" >
+                <div class="text-left" *ngIf="!showMoreForm" style="color: #0052CC;cursor:pointer"> <span
+                        style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm"></span></div>
+                <div class="text-left" *ngIf="showMoreForm" style="color: #0052CC;cursor:pointer"> <span
+                        style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm">
+                        </span></div>
+                <!-- <div class="text-left" *ngIf="!showMoreForm" style="color: #0052CC;cursor:pointer">+ <span style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm"> Plus
+                            des filtres</span></div>
+                <div class="text-left" *ngIf="showMoreForm" style="color: #0052CC;cursor:pointer">- <span style="text-decoration: underline;font-size: 14.4px;" (click)="showMoreForm=!showMoreForm">
+                            Moins de filtres</span></div> -->
+                <div>
+                    <button class="ml-1 mr-2 btn button-secondary" type="button" (click)="reset.emit('')">
+                        <i class="mr-2 fa fa-undo"></i>
+                        <span class="btn-title">{{ 'common.command.reset' | translate }}</span>
+                    </button>
+                    <button class="ml-2 mr-2 btn btn-secondary button-primary" type="submit" [disabled]="!rdvForm.valid">
+                        <i class="mr-2 fa fa-search"></i>
+                        <span class="btn-title">{{ 'common.command.search' | translate }}</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</ng-template>
+<!-- END form for searching -->
+
+<!-- all input of form -->
+
+
+<ng-template #actes>
+  <div [formGroup]="rdvForm">
+      <nz-select [compareWith]="nzCompareSelectedByID" nzMode="multiple" nzPlaceHolder="actes tag" formControlName="actes" nzShowSearch nzAllowClear class="w-100 form-control eno-typo-size-1" >
+          <nz-option *ngFor="let item of actesList" [nzLabel]="item.libelle" [nzValue]="item"></nz-option>
+      </nz-select>
+  </div>
+</ng-template>
+<ng-template #dossierPatient>
+    <div [formGroup]="rdvForm">
+        <nz-select [compareWith]="nzCompareSelectedByID" nzPlaceHolder="Patient" formControlName="dossierPatient" nzShowSearch nzAllowClear class="w-100 form-control eno-typo-size-1">
+            <nz-option *ngFor="let item of dossierPatientList" [nzLabel]="item.nom+' '+item.prenom" [nzValue]="item"></nz-option>
+        </nz-select>
+    </div>
+</ng-template>
+<ng-template #dateDebut let-mode>
+    <div [formGroup]="rdvForm">
+        <ng-container [ngSwitch]="mode">
+            <ng-container *ngSwitchCase="'from'">
+                <!-- <nz-range-picker formControlName="dateDebutFrom"></nz-range-picker> -->
+                <nz-date-picker formControlName="dateDebutFrom" [nzFormat]="nzDateConfig.date" class="form-control eno-typo-size-1"></nz-date-picker>
+
+            </ng-container>
+            <ng-container *ngSwitchCase="'to'">
+                <!-- <nz-range-picker formControlName="dateDebutTo"></nz-range-picker> -->
+                <nz-date-picker formControlName="dateDebutTo" [nzFormat]="nzDateConfig.date" class="form-control eno-typo-size-1"></nz-date-picker>
+
+            </ng-container>
+            <ng-container *ngSwitchCase="'two_input'">
+                <label class="font-weight-bold col-form-label col-form-label-form input-label-style"> Date : </label>
+                <nz-date-picker formControlName="dateDebutFrom" [nzFormat]="nzDateConfig.dateTime" class="form-control eno-typo-size-1"[nzShowTime] = "{nzFormat : 'HH:mm'}"></nz-date-picker>
+                <label class="font-weight-bold col-form-label col-form-label-form input-label-style"> Et : </label>
+                <nz-date-picker formControlName="dateDebutTo" [nzFormat]="nzDateConfig.dateTime" class="form-control eno-typo-size-1"[nzShowTime] = "{nzFormat : 'HH:mm'}"></nz-date-picker>
+            </ng-container>
+            <!--
+                if you  want show date in inline block see ng-zorro
+                 <nz-range-picker nzInline [(ngModel)]="rangeDate" (ngModelChange)="onChange($event)" ></nz-range-picker> -->
+        </ng-container>
+    </div>
+</ng-template>
+<ng-template #actif>
+    <div [formGroup]="rdvForm">
+        <nz-select formControlName="actifLike" nzShowSearch nzAllowClear nzPlaceHolder="actif" class="w-100 form-control eno-typo-size-1">
+            <nz-option [nzLabel]="'common.select.notset' | translate" nzValue=null></nz-option>
+            <nz-option [nzLabel]="'common.text.yes' | translate" nzValue="true"></nz-option>
+            <nz-option [nzLabel]="'common.text.no' | translate" nzValue="false"></nz-option>
+        </nz-select>
+    </div>
+</ng-template>
+<!-- end all input form -->

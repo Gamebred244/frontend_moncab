@@ -1,0 +1,64 @@
+{
+    "actionActeDent": {
+        "name": {
+            "title": "Acte"
+        },
+        "list": {
+            "title": "Recherche Acte"
+        },
+        "edit": {
+            "title": "Editer Acte"
+        },
+        "add": {
+            "title": "Nouvelle séance"
+        },
+        "view": {
+            "title": "Consulter Acte"
+        },
+        "historique": {
+            "title": "Historique des modifications"
+        },
+        "legend": {
+            "info": "Informations Acte"
+        },
+        "code": {
+            "label": "Code"
+        },
+        "dateActe": {
+            "label": "Date d'acte"
+        },
+        "acte": {
+            "label": "Acte"
+        },
+        "descritption": {
+            "label": "Descritption"
+        },
+        "actes": {
+            "label": "Actes"
+        },
+        "aPayer": {
+            "label": "À Payer"
+        },
+        "avance": {
+            "label": "Avance"
+        },
+        "reste": {
+            "label": "Reste"
+        },
+        "assuranceRempli": {
+            "label": "Assurance remplie"
+        },
+        "natureActe": {
+            "label": "Nature d'acte"
+        },
+        "actif": {
+            "label": "Status payment"
+        },
+        "encaissement": {
+            "label": "Historique des encaissements"
+        },
+        "dent": {
+            "label": "Dents"
+        }
+    }
+}

@@ -1,0 +1,122 @@
+<!-- soufiane :  this component juste help you to copy input field to use in new Entity -->
+<div style="padding: 12px 15px;">
+    <div class="pb-2 mb-3 mr-0 search-button title-style-ref pos-ntw-btn">
+        <b class="pos-ntw-btn">
+            {{
+            'encaissement.add.title' |
+            translateEncaissement }}</b>
+        <div style="clear: both;"></div>
+    </div>
+    <div>
+        <form class="form-validate" (submit)="saveEncaissement(encaissementForm.value)" novalidate="">
+            <div class="mb-1 card card-default enoLight card-body ng-scope border-radius-style pb-2-rem">
+                <div class="row">
+                    <!-- start input text -->
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-view input-label-style font-weight-bold">{{
+                                "encaissement.dateEncaissement.label"
+                                | translateEncaissement
+                                }}</label>
+                            <div class="col-12" [formGroup]="encaissementForm">
+                                <nz-date-picker [nzFormat]="nzDateConfig.dateTime" formControlName="dateEncaissement" class="form-control eno-typo-size-1"[nzShowTime] = "{nzFormat : 'HH:mm'}"></nz-date-picker>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-view input-label-style font-weight-bold">{{
+                            "encaissement.montantPayer.label"
+                            | translateEncaissement
+                            }}</label>
+                            <div class="col-12" [formGroup]="encaissementForm">
+
+                                <input type="text" [min]='0' [disabled]="true" (keypress)="onlyNumberKey($event)" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="" formControlName="montantPayer"    />
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="row">
+                    
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-view input-label-style font-weight-bold">{{
+                            "encaissement.totalEncaissement.label"
+                            | translateEncaissement
+                            }}</label>
+                            <div class="col-12" [formGroup]="encaissementForm">
+  
+                                <input type="text" [min]='0' [disabled]="true" (keypress)="onlyNumberKey($event)" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="" formControlName="totalEncaissement"  [disabled]="true"  />
+  
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-view input-label-style font-weight-bold">{{
+                            "encaissement.montantReste.label"
+                            | translateEncaissement
+                            }}</label>
+                            <div class="col-12" [formGroup]="encaissementForm">
+
+                                <input type="text" [min]='0' [disabled]="true" (keypress)="onlyNumberKey($event)" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="" formControlName="montantReste"   [disabled]="true" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sumbit-btn" [ngClass]="{'sumbit-btn-drawer': _mode_ecran===this.mode_ecran.DRAWER}">
+                <div class="sumbit_btn_option">
+                    <button class="float-left mb-1 mr-0 btn-1 btn btn-labeled button-primary-revert" type="button" debounceClick (debounceEvent)="saveEncaissement(encaissementForm.value,saveAndQuit)">
+                        <i class="fa fa-save"></i>
+                        <span class="btn-title">{{ "common.command.save" | translate }}</span>
+                    </button>
+
+                    <button type="button" class="float-left mb-1 mr-0 btn-2 btn btn-labeled button-primary-revert" nz-dropdown [nzDropdownMenu]="sumbit_btn_option" nzPlacement="bottomRight" [nzTrigger]="'click'" (nzVisibleChange)="upDownIcon=$event">
+                        <i nz-icon nzType="down" *ngIf="!upDownIcon" style="font-size: 1rem;"></i>
+                        <i nz-icon nzType="up" nzTheme="outline" *ngIf="upDownIcon"></i>
+                    </button>
+                    <nz-dropdown-menu #sumbit_btn_option="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item class=" btn-subline-parent">
+                                <div class="text-left w-100 btn btn-subline" debounceClick (debounceEvent)="
+                saveEncaissement(encaissementForm.value)
+                            ">
+                                    <i class="mr-2 fa fa-save"></i>
+                                    <span class="btn-title">{{ "common.command.saveAndNew" | translate }}</span>
+                                </div>
+                            </li>
+                            <!-- <li nz-menu-item class=" btn-subline-parent">
+                <div class="text-left w-100 btn btn-subline " (click)="reset()">
+                    <i class="mr-2 fas fa-undo"></i>
+                    <span> {{ "common.command.reset" | translate }}</span>
+                </div>
+            </li> -->
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+
+
+                <button class="float-left ml-2 mr-2 btn button-secondary-white-bg" type="button" (click)="retour()">
+                    {{ "common.command.exit" | translate }}
+                </button>
+                <!-- <button class="float-right ml-2 mr-2 btn btn-secondary button-primary" debounceClick (debounceEvent)="
+                saveEncaissement(encaissementForm.value)
+            ">
+          <span class="btn-label span-float-left"><i class="fas fa-save"></i></span>
+          {{ "common.command.saveAndNew" | translate }}
+      </button> -->
+                <!-- <button class="float-right ml-2 mr-2 btn button-secondary-white-bg" id="reset" type="button" (click)="reset()">
+          <span class="btn-label span-float-left"><i class="fas fa-undo"></i></span>
+          {{ "common.command.reset" | translate }}
+      </button> -->
+            </div>
+            <!-- END BUTTONS -->
+        </form>
+    </div>
+</div>

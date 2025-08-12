@@ -1,0 +1,207 @@
+
+<div style="padding: 12px 15px;">
+    <div class="mb-2 mr-1 search-button title-style" style="padding-bottom: 5px;">
+        <b>
+            {{
+            'rdv.name.title' |
+            translateRdv }}</b>
+
+
+        <button class="float-right mb-1 mr-0 btn btn-labeled height-button border-radius-style button-primary-revert" type="button" (click)="addRdv()">
+            <!-- <i class="fas fa-plus font-weight-400"></i>  -->
+            <i nz-icon nzType="plus"   ></i>
+            <span class="btn-title">{{ 'common.command.add' | translate }}</span>
+        </button>
+        <!-- <div class="d-inline-block other-input-center float-right mr-3 mt-1">
+            <label class=" mr-2 d-inline-block" title="Mode calendrier"><i nz-icon nzType="calendar" nzTheme="outline"></i></label>
+            <label class="switch  input-label-style d-inline-block">
+                <input type="checkbox" (change)="modeAffichage($event)" [checked]="isModeTable"
+                    class="input-value-style eno-typo-size-18px-1rem" />
+                <span></span>
+            </label>
+            <label class=" d-inline-block ml-2" title="Mode tableau"><i nz-icon nzType="unordered-list" nzTheme="outline"></i></label>
+        </div> -->
+        <div style="clear: both;"></div>
+    </div>
+    <div [ngStyle]="{'display': isModeTable ? 'none': ''}"  >
+      <app-acte-rdv-agenda *ngIf="!isModeTable"></app-acte-rdv-agenda>
+    </div>
+    <div   [ngStyle]="{'display': isModeTable ? '': 'none'}" >
+        <!-- start : here you find all field of searching -->
+        <app-field-searching #field_searching (search)="nzSearch(field_searching.rdvForm.value)" (reset)="reset()"></app-field-searching>
+        <!-- end : here you find all field of searching -->
+
+        <div>
+            <div>
+                <ng-template #header>
+                    <div class="nz-table-header-custom">
+                        <div class="mr-2 d-inline-block nz-table-header-total">
+                            {{nzTotalItem}} {{ 'common.label.totalRow' | translate }}
+                        </div>
+                        <!-- les valeurs de filters de rechercher  -->
+                        <span class="d-inline-block border-left border-right nz-table-header-tag" *ngIf="nzListTagCritier && nzListTagCritier.length>0">
+                            <!--  -->
+
+                            <app-horizontal-scroll #h_s>
+                                <!-- <ng-container *ngFor="let item of nzListTagCritier">
+                                    <nz-tag [nzMode]="'closeable'" (nzOnClose)="nzHandleReset(item.key,field_searching.rdvForm,field_searching.rdvCriteria)"  class="pl-2 pr-2 mr-2 btn" [nzColor]="_colorsService.byName('eno-gray-10')"    >
+                                        {{  item?.title }}
+                                        {{  item?.object?.value }}
+                                        <ng-container [ngSwitch]="item?.key">
+                                            <ng-container *ngSwitchCase="'parametres'">
+                                                {{  item?.list  ? checkBoxListToStr(item?.list,'label') : "" }}
+                                            </ng-container>
+                                            <ng-container *ngSwitchDefault>
+                                                {{  item?.list  ? listToStr(item?.list,'value') : "" }}
+                                            </ng-container>
+                                        </ng-container>
+                                    </nz-tag>
+                                </ng-container> -->
+                            </app-horizontal-scroll>
+                        </span>
+                        <span class="nz-table-header-btn">
+                            <!-- afficher les filters -->
+                            <button class="float-right btn btn-light" type="button" (click)="showCompleteForm=!showCompleteForm" [ngClass]="{'btn-light-focused': showCompleteForm}">
+                                <i nz-icon nzType="filter" nzTheme="outline" ></i>
+                                <span class="btn-title">{{ 'common.command.filter' | translate }} </span>
+                        </button>
+
+                        <button class="float-right btn btn-light" type="button" (click)="reload()">
+                            <i nz-icon nzType="reload" nzTheme="outline"></i>
+                            <span class="btn-title">{{ 'common.command.refresh' | translate }} </span>
+                    </button>
+                        <!-- export table  -->
+
+                        <!-- <button nz-dropdown [nzDropdownMenu]="exporter_menu" [nzPlacement]="'bottomLeft'" class="float-right btn btn-light" type="button" [disabled]="!field_searching.rdvForm.valid">
+                                <i nz-icon nzType="cloud-download" nzTheme="outline" class="mr-2 position-relative position-top-1"  ></i>
+                                <span class="btn-title">{{ 'common.command.exporter' | translate }}</span>
+                                <i nz-icon nzType="down" class="ml-2 " ></i>
+                            </button> -->
+                        <!-- supprimer les items   -->
+                        <button type="button" title="{{  'common.label.delete' | translate }}" *ngIf="hasRole('ROLE_EXPORT') && !hasRole('ROLE_REF_PARAMSURVEILLANCE_READ') && nzSelectedList && nzSelectedList?.length > 0" (click)="nzDeleteItem()" class="float-right btn btn-red ">
+                            <!-- <i class="mr-2 fa fa-trash"></i>  -->
+                            <i nz-icon nzType="delete" nzTheme="outline"  ></i>
+                            <span class="btn-title">{{ 'common.command.delete' | translate }}</span>
+                        </button>
+                        </span>
+
+                    </div>
+                    <!-- *ngIf="hasRole('ROLE_EXPORT') && nzItemList && nzItemList.length > 0" -->
+                    <nz-dropdown-menu #exporter_menu="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item *ngIf="nzItemList && nzItemList.length > 0" (click)="nzExport('rdvDataTable','xls')"> {{ 'common.command.csv' | translate }}</li>
+                            <li nz-menu-item *ngIf="nzItemList && nzItemList.length > 0" (click)="nzExport('rdvDataTable','pdf')"> {{ 'common.command.pdf' | translate }}</li>
+                        </ul>
+                    </nz-dropdown-menu>
+                    <div *ngIf="showCompleteForm===true" class="container-form">
+                        <ng-container *ngTemplateOutlet="field_searching.form_search"></ng-container>
+                    </div>
+                </ng-template>
+                <!--  [nzShowTotal]="dataSize"  -->
+                <nz-table id="rdvDataTable" [nzScroll]="{ x: '100vw'  }" [nzTableLayout]="'fixed'" [nzTitle]="header" class="label-style" #rdvDataTable nzBordered nzShowSizeChanger [nzLoading]="loading" [nzTotal]="nzTotalItem" [(nzPageIndex)]="nzFirstItem" [nzFrontPagination]="false"
+                    (nzPageIndexChange)="loadRdvData()" (nzPageSizeChange)="nzPageSizeChange($event)" [nzShowPagination]="true" [nzPageSize]="nzRowsItem" [nzPageSizeOptions]="[5,10, 15,20,50]" [nzData]="nzItemList" [nzSize]="'middle'">
+                    <thead>
+                        <tr class="label-style enoLight">
+                            <!-- <th class="text-center ant-action" [nzChecked]="nzIsCheckedAll()" (nzCheckedChange)="nzCheckedChangeAll($event)" nzShowCheckbox>
+                            </th> -->
+                            <th class="w-8rem column" columnName="dateDebut" nzShowSort nzCustomFilter (nzSortOrderChange)="nzSortOrderChange($event,'dateDebut')" nzSortKey="dateDebut">
+                              {{ 'rdv.dateDebut.label' | translateRdv }}
+                              <nz-filter-trigger [nzDropdownMenu]="nz_dropdown_menu_dateDebut" [nzActive]="nzIsActiveControl('dateDebutTo',field_searching.rdvForm) ||  nzIsActiveControl('dateDebutFrom',field_searching.rdvForm) ">
+                                  <i nz-icon nzType="search"></i>
+                              </nz-filter-trigger>
+                              <nz-dropdown-menu #nz_dropdown_menu_dateDebut="nzDropdownMenu">
+                                  <app-nz-table-dropdown-filter [nzNameSearch]="'common.command.search' | translate" [nzNameReset]="'common.command.reset' | translate" (nzSearch)="nzSearch(field_searching.rdvForm.value)" (nzReset)="nzHandleReset('dateDebut',field_searching.rdvForm,field_searching.rdvCriteria)">
+                                      <div class="form-group">
+                                          <ng-container *ngTemplateOutlet="field_searching.dateDebut; context: { $implicit: 'two_input'} "></ng-container>
+                                      </div>
+                                  </app-nz-table-dropdown-filter>
+                              </nz-dropdown-menu>
+                            </th>
+                            <th class="w-8rem column" columnName="dossierPatient" nzShowSort nzCustomFilter (nzSortOrderChange)="nzSortOrderChange($event,'dossierPatient')" nzSortKey="dossierPatient">
+                                {{ 'rdv.patient.label' | translateRdv }}
+                                <nz-filter-trigger [nzDropdownMenu]="nz_dropdown_menu_dossierPatientLike" [nzActive]="nzIsActiveControl('dossierPatientIn',field_searching.rdvForm)">
+                                    <i nz-icon nzType="search"></i>
+                                </nz-filter-trigger>
+                                <nz-dropdown-menu #nz_dropdown_menu_dossierPatientLike="nzDropdownMenu">
+                                    <app-nz-table-dropdown-filter [nzNameSearch]="'common.command.search' | translate" [nzNameReset]="'common.command.reset' | translate" (nzSearch)="nzSearch(field_searching.rdvForm.value)" (nzReset)="nzHandleReset('dossierPatientIn',field_searching.rdvForm,field_searching.rdvCriteria)">
+                                        <div class="form-group">
+                                            <ng-container *ngTemplateOutlet="field_searching.dossierPatient"></ng-container>
+                                        </div>
+                                    </app-nz-table-dropdown-filter>
+                                </nz-dropdown-menu>
+                            </th>
+                            <th class="w-8rem column"  nzCustomFilter>
+                              {{      "rdv.acteRdv.label" | translateRdv }}
+                              <nz-filter-trigger [nzDropdownMenu]="nz_dropdown_menu_actes" [nzActive]="nzIsActiveControl('actes',field_searching.rdvForm)">
+                                  <i nz-icon nzType="search"></i>
+                              </nz-filter-trigger>
+                              <nz-dropdown-menu #nz_dropdown_menu_actes="nzDropdownMenu">
+                                  <app-nz-table-dropdown-filter [nzNameSearch]="'common.command.search' | translate" [nzNameReset]="'common.command.reset' | translate" (nzSearch)="nzSearch(field_searching.rdvForm.value)" (nzReset)="nzHandleReset('actes',field_searching.rdvForm,field_searching.rdvCriteria)">
+                                      <div class="form-group">
+                                          <ng-container *ngTemplateOutlet="field_searching.actes"></ng-container>
+                                      </div>
+                                  </app-nz-table-dropdown-filter>
+                              </nz-dropdown-menu>
+                          </th>
+                            <!--  nzShowSort   (nzSortOrderChange)="nzSortOrderChange($event,'commentaire')" nzSortKey="commentaire" -->
+                            <th class="w-8rem column" columnName="commentaire">
+                                {{ 'rdv.commentaire.label' | translateRdv }}
+                            </th>
+                            <th nzRight="0px" nzWidth="8em" class="pl-3 pr-3 ant-action">{{ 'common.label.actions' | translate }} </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of rdvDataTable.data">
+                            <!-- <td class="text-center" nzShowCheckbox [nzChecked]="nzIsChecked(item)" (nzCheckedChange)="nzCheckedChange($event,item)">
+                            </td> -->
+                            <td (click)="viewRdv(item)">
+                                <span style="cursor: pointer;" class="text-center">{{ item?.dateDebut }}</span>
+                            </td>
+                            <td (click)="viewRdv(item)">
+                                <span style="cursor: pointer;" class="text-center">{{ item?.dossierPatient?.nom +' '+item?.dossierPatient?.prenom }}</span>
+                            </td>
+                            <td (click)="viewRdv(item)">
+                              <span style="cursor: pointer;" class="text-center d-inline-block">
+                                {{ item.actesAsString }}
+                              </span>
+                            </td>
+                            <td (click)="viewRdv(item)">
+                                <span style="cursor: pointer;" class="text-ce nter">{{ item?.commentaire }}</span>
+                            </td>
+                            <td class="text-center" nzRight="0px">
+                                <i nz-icon nzType="eye" class="mr-2" nzTheme="outline" (click)="viewRdv(item)"></i>
+                                <i nz-icon nzType="edit" class="mr-2" nzTheme="outline" (click)="editRdv(item)"></i>
+                                <!-- <i nz-icon nzType="ellipsis" nzTheme="outline" nz-dropdown [nzDropdownMenu]="menuAction" [nzPlacement]="'bottomCenter'"></i>
+                                <nz-dropdown-menu #menuAction="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item (click)="viewRdv(item)">{{ 'common.command.visualiser' | translate }}</li>
+                                        <li nz-menu-item (click)="editRdv(item)">{{ 'common.command.edit' | translate }}</li>
+                                    </ul>
+                                </nz-dropdown-menu> -->
+                                <!-- <span title="Visualiser" class="btn btn-xs btn-outline-purple" (click)="viewRdv(item)"><i class="fas fa-eye"></i></span> -->
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </nz-table>
+            </div>
+        </div>
+        <!-- END TABLE -->
+    </div>
+
+</div>
+
+<nz-drawer [nzMaskClosable]="false" [nzVisible]="visible_drawer" [nzClosable]="true" (nzOnClose)="closeRdv()">
+    <ng-container [ngSwitch]="_action_ecran" *nzDrawerContent>
+        <ng-container *ngSwitchCase="entity_action.VIEW">
+            <app-rdv-view></app-rdv-view>
+        </ng-container>
+        <ng-container *ngSwitchCase="entity_action.EDIT">
+            <app-rdv-edit></app-rdv-edit>
+        </ng-container>
+        <ng-container *ngSwitchCase="entity_action.ADD">
+            <app-rdv-add></app-rdv-add>
+        </ng-container>
+    </ng-container>
+
+</nz-drawer>

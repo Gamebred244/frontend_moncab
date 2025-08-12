@@ -1,0 +1,136 @@
+<div style="padding: 12px 15px;">
+
+    <nz-tabset (nzSelectChange) = "loadActeDent()" [(nzSelectedIndex)]="selectedTab">
+        <nz-tab [nzTitle]="'acteDent.view.title' | translateActeDent"><ng-container *ngTemplateOutlet="actedentview"></ng-container></nz-tab>
+        <nz-tab [nzTitle]="'acteDent.seance.label' | translateActeDent"><ng-container *ngTemplateOutlet="list_action_acte_dent"></ng-container></nz-tab>
+        <nz-tab [nzTitle]="'acteDent.encaissement.label' | translateActeDent"><ng-container *ngTemplateOutlet="list_encaissement"></ng-container></nz-tab>
+      </nz-tabset>
+      <ng-template #actedentview>
+        <div class="mb-3 mr-0 mr-1 search-button title-style-ref" style="padding-bottom: 5px;">
+            <!-- <button class="float-right mb-1 mr-0 btn btn-labeled height-button border-radius-style button-primary-revert" type="button" routerLink="/referentiel/acteDent/add">
+
+                <i nz-icon nzType="plus"  class="mr-2" ></i>
+                {{ 'common.command.add' | translate }}
+            </button> -->
+            <button class="float-right mb-1 ml-2 mr-0 mr-2 btn btn-secondary button-primary" type="button " (click)="editActeDent(acteDent)">
+                <!-- <span class="btn-label "><i class="fas fa-edit "></i></span>-->
+
+                <i class="fa fa-edit "></i>
+                <span class="btn-title">{{ 'common.command.edit' | translate }} </span>
+              </button>
+            <button class="float-right ml-2 mr-2 btn button-alert-feedback" type="button " (click)="deleteActeDent(acteDent.id) ">
+                <!-- <span class="btn-label "><i class="fas fa-trash "></i></span>
+                {{ 'common.command.delete' | translate }} -->
+                <i class="fa fa-trash "></i>
+                <span class="btn-title">{{ 'common.command.delete' | translate }}</span>
+              </button>
+            <div style="clear: both;"></div>
+        </div>
+        <div>
+            <div class="mb-1 card card-default card-body ng-scope border-radius-style pb-2-rem form-view">
+                <div class=row>
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                        <!-- <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'acteDent.dateActe.label' | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <input value="{{ acteDent?.dateActe }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                            </div>
+                        </div> -->
+                        <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'acteDent.actes.label' | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <textarea value="{{acteDent.actesAsString?.trim() }}" disabled rows="3" cols="2" class="form-control form-control-textarea-view input-value-style form-control-view-data eno-typo-size-1" placeholder="Textarea">
+
+                                </textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'acteDent.aPayer.label' | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <input value="{{ acteDent?.aPayer }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                            </div>
+                        </div>
+                        <!-- <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'acteDent.avance.label' | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <input value="{{ acteDent?.avance }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                            </div>
+                        </div> -->
+                        <!-- <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ 'acteDent.reste.label' | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <input value="{{ acteDent?.reste }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                            </div>
+                        </div> -->
+                        <div class="mb-2 form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "acteDent.assuranceRempli.label"
+                              | translateActeDent
+                                }}</label>
+                            <div class="col-12">
+                                <input value="{{ acteDent?.assuranceRempli ? 'Oui': 'Non' }}" type="text" class="form-control input-value-style ng-pristine ng-valid ng-touched form-control-view-data eno-typo-size-18px-1rem" disabled="">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-12 font-weight-bold col-form-label col-form-label-form input-label-style">{{ "acteDent.commentaire.label"
+                                | translateActeDent }}</label>
+                            <div class="col-12 input-label-style">
+                                <textarea value="{{acteDent.commentaire?.trim() }}" disabled rows="3" cols="2" class="form-control form-control-textarea-view input-value-style form-control-view-data eno-typo-size-1" placeholder="Textarea">
+
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                      <app-dentel [read_only]="true" [set_dental_list]="acteDent.dents" ></app-dentel>
+                    </div>
+                </div>
+
+
+
+                <!-- <div class=row>
+
+
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <label class="col-12 col-form-label col-form-label-form input-label-style">{{
+                                "acteDent.commentaire.label"
+                                | translateActeDent
+                            }}</label>
+                            <div class="col-12">
+                              <textarea value="{{acteDent.commentaire?.trim() }}" disabled rows="3" cols="2" class="form-control form-control-textarea-view input-value-style form-control-view-data eno-typo-size-1" placeholder="Textarea">
+
+                              </textarea> -->
+                                <!-- <input type="text" class="form-control input-value-style eno-typo-size-18px-1rem" placeholder="libelle" formControlName="libelle" />
+                                <span class="message-requird" *ngIf="
+                                        acteDentForm.controls['libelle'].hasError(
+                                        'required'
+                                        ) &&
+                                        (acteDentForm.controls['libelle'].dirty ||
+                                        acteDentForm.controls['libelle'].touched)
+                                    ">{{ "common.message.required" | translate }}</span> -->
+                            <!-- </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+            </div>
+
+            <!-- START BUTTONS -->
+            <div class="sumbit-btn" [ngClass]="{'sumbit-btn-drawer': _mode_ecran===this.mode_ecran.DRAWER}">
+
+                <button class="float-left ml-2 mr-2 btn button-secondary-white-bg" type="button " (click)="retour() ">
+                    <span class="btn-title">{{ 'common.command.exit' | translate }}</span>
+                </button>
+            </div>
+        </div>
+      </ng-template>
+      <ng-template #list_encaissement>
+        <app-encaissement-list [acteDent_]="acteDent"></app-encaissement-list>
+      </ng-template>
+      <ng-template #list_action_acte_dent>
+        <app-action-acte-dent-list [acteDent_]="acteDent"></app-action-acte-dent-list>
+      </ng-template>
+</div>
